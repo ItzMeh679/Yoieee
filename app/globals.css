@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 10, 10, 10;
+  --accent-red: 220, 38, 38;
+  --accent-red-dark: 153, 27, 27;
+  --accent-red-light: 248, 113, 113;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Custom scrollbar with red accents */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--accent-red));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--accent-red-light));
+}
+
+/* Loading animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Red gradient text animation */
+.gradient-text {
+  background: linear-gradient(-45deg, #dc2626, #ef4444, #f87171, #fca5a5);
+  background-size: 400% 400%;
+  animation: gradient-xy 3s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes gradient-xy {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Button hover effects with red glow */
+.btn-glow:hover {
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.6), 0 0 40px rgba(220, 38, 38, 0.3);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(153, 27, 27, 0.2));
+  border: 1px solid rgb(var(--accent-red));
+}
+
+.btn-glow {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+/* Card hover animations with red accents */
+.card-hover {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(220, 38, 38, 0.1);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+/* Glass morphism effect with black/red theme */
+.glass {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+/* Minecraft-themed elements */
+.minecraft-block {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Custom focus styles with red accent */
+.focus-visible:focus-visible {
+  outline: 2px solid rgb(var(--accent-red));
+  outline-offset: 2px;
+}
+
+/* Red accent utilities */
+.text-accent {
+  color: rgb(var(--accent-red));
+}
+
+.text-accent-light {
+  color: rgb(var(--accent-red-light));
+}
+
+.bg-accent {
+  background-color: rgb(var(--accent-red));
+}
+
+.bg-accent-dark {
+  background-color: rgb(var(--accent-red-dark));
+}
+
+.border-accent {
+  border-color: rgb(var(--accent-red));
+}
+
+/* Red glow effect utility */
+.red-glow {
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+}
+
+.red-glow-intense {
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.6), 0 0 50px rgba(220, 38, 38, 0.3);
+}
+
+/* Input fields with red accents */
+input, textarea, select {
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: white;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: rgb(var(--accent-red));
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
+  outline: none;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .responsive-text {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .responsive-text {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .responsive-text {
+    font-size: 4rem;
+  }
+}
